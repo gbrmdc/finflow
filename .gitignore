@@ -1,0 +1,48 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+
+# Generated datasets
+data/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# dbt
+target/
+dbt_packages/
+profiles.yml
+
+# Airflow
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
