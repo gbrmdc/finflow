@@ -46,3 +46,6 @@ airflow-webserver.pid
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+# Snowflake authentication
+keys/
