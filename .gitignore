@@ -49,3 +49,9 @@ airflow-webserver.pid
 
 # Snowflake authentication
 keys/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+.user.yml

@@ -1,0 +1,28 @@
+
+version: 2
+
+sources:
+  - name: raw
+    database: FINFLOW
+    schema: RAW
+
+    description: >
+      Raw operational data extracted from the
+      FinFlow PostgreSQL source system.
+
+    tables:
+
+      - name: customers
+        description: Synthetic customer records.
+
+      - name: merchants
+        description: Merchant records and processing fee rates.
+
+      - name: transactions
+        description: Raw financial transactions.
+
+      - name: settlements
+        description: Payment processor settlement records.
+
+      - name: chargebacks
+        description: Disputed card transactions.
