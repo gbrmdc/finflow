@@ -55,3 +55,7 @@ target/
 dbt_packages/
 logs/
 .user.yml
+
+# Apache Airflow
+.venv-airflow/
+.airflow/
