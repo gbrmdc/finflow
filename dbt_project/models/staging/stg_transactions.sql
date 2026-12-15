@@ -1,72 +1,102 @@
-
 WITH source_data AS (
 
     SELECT
 
-        TRIM(transaction_id) AS transaction_id,
+        source_row_id,
 
-        CAST(customer_id AS INTEGER) AS customer_id,
+        TRIM(transaction_id)
+            AS transaction_id,
 
-        CAST(merchant_id AS INTEGER) AS merchant_id,
+        CAST(customer_id AS INTEGER)
+            AS customer_id,
 
-        CAST(amount AS NUMBER(18, 2)) AS amount,
+        CAST(merchant_id AS INTEGER)
+            AS merchant_id,
 
-        UPPER(TRIM(currency)) AS currency,
+        CAST(amount AS NUMBER(18, 2))
+            AS amount,
 
-        LOWER(TRIM(status)) AS status,
+        UPPER(TRIM(currency))
+            AS currency,
 
-        LOWER(TRIM(payment_method)) AS payment_method,
+        LOWER(TRIM(status))
+            AS status,
+
+        LOWER(TRIM(payment_method))
+            AS payment_method,
 
         created_at,
 
+        updated_at,
+
         ingested_at
 
-    FROM {{ source('raw', 'transactions') }}
+    FROM {{ ref('int_transactions_incremental') }}
+
+),
+
+merchants AS (
+
+    SELECT merchant_id
+
+    FROM {{ ref('stg_merchants') }}
 
 ),
 
 deduplicated AS (
 
-    SELECT *
+    SELECT s.*
 
-    FROM source_data
+    FROM source_data s
+
+    LEFT JOIN merchants m
+
+        ON s.merchant_id = m.merchant_id
 
     QUALIFY ROW_NUMBER() OVER (
 
-        PARTITION BY transaction_id
+        PARTITION BY s.transaction_id
 
         ORDER BY
 
             CASE
-                WHEN status IN (
+
+                WHEN s.status IN (
+
                     'approved',
+
                     'declined',
+
                     'pending'
-                ) THEN 0
+
+                )
+
+                THEN 0
+
                 ELSE 1
+
             END,
 
             CASE
-                WHEN merchant_id BETWEEN 1 AND 100
-                    THEN 0
+
+                WHEN m.merchant_id IS NOT NULL
+
+                THEN 0
+
                 ELSE 1
+
             END,
 
-            ingested_at DESC,
+            s.updated_at DESC NULLS LAST,
 
-            HASH(
-                customer_id,
-                merchant_id,
-                amount,
-                currency,
-                status,
-                payment_method,
-                created_at
-            )
+            s.ingested_at DESC,
+
+            s.source_row_id
 
     ) = 1
 
 )
 
 SELECT *
+
 FROM deduplicated
