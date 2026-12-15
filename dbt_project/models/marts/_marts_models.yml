@@ -99,3 +99,55 @@ models:
       - name: total_transactions
         data_tests:
           - not_null
+
+
+  - name: fct_transactions_eur
+    description: >
+      Transaction fact table enriched with historical
+      ECB exchange rates and EUR-denominated amounts.
+
+    columns:
+
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fx_rate
+        data_tests:
+          - not_null
+
+      - name: fx_rate_date
+        data_tests:
+          - not_null
+
+      - name: amount_eur
+        data_tests:
+          - not_null
+
+      - name: approved_amount_eur
+        data_tests:
+          - not_null
+
+
+  - name: mart_daily_finance_eur
+    description: >
+      Consolidated daily financial indicators
+      denominated in EUR.
+
+    columns:
+
+      - name: transaction_date
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['EUR']
+
+      - name: total_payment_volume_eur
+        data_tests:
+          - not_null

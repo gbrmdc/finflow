@@ -96,3 +96,38 @@ models:
         data_tests:
           - unique
           - not_null
+
+
+  - name: stg_exchange_rates
+    description: Standardized ECB exchange rates.
+
+    columns:
+
+      - name: rate_date
+        data_tests:
+          - not_null
+
+      - name: exchange_rate
+        data_tests:
+          - not_null
+
+      - name: base_currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['EUR']
+
+      - name: quote_currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['USD', 'GBP']
+
+      - name: provider
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ECB']

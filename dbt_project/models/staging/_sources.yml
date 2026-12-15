@@ -26,3 +26,9 @@ sources:
 
       - name: chargebacks
         description: Disputed card transactions.
+
+      - name: exchange_rates
+        description: >
+          Historical foreign exchange reference rates
+          from the European Central Bank, retrieved
+          through the Frankfurter API.
