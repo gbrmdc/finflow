@@ -80,3 +80,10 @@ reports/
 
 # Allow credential-free dbt profile for CI
 !/ci/dbt/profiles.yml
+
+# Additional certificate formats
+*.p12
+*.pfx
+
+# Alternative Airflow home directory
+airflow_home/
