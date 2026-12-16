@@ -2,7 +2,7 @@ agate==1.9.1
 altair==6.4.0
 annotated-types==0.8.0
 anyio==4.16.0
-appnope==1.0.0
+appnope==1.0.0; sys_platform == "darwin"
 asttokens==3.0.2
 attrs==26.1.0
 babel==2.19.0
@@ -27,6 +27,7 @@ debugpy==1.8.22
 deepdiff==8.6.2
 dotenv==0.9.9
 executing==2.2.1
+Faker==40.69.0
 fonttools==4.68.0
 h11==0.16.0
 idna==3.22

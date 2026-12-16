@@ -79,17 +79,14 @@ TO ROLE FINFLOW_DASHBOARD_ROLE;
 
 
 -- ============================================================
--- ENVIRONMENT-SPECIFIC CONFIGURATION
+-- WAREHOUSE AND SERVICE USER ACCESS
 -- ============================================================
 
--- Replace the placeholders with your environment identifiers.
+GRANT USAGE ON WAREHOUSE FINFLOW_WH
+    TO ROLE FINFLOW_DASHBOARD_ROLE;
 
--- GRANT USAGE ON WAREHOUSE <WAREHOUSE_NAME>
--- TO ROLE FINFLOW_DASHBOARD_ROLE;
-
--- GRANT ROLE FINFLOW_DASHBOARD_ROLE
--- TO USER <SERVICE_USER>;
-
+GRANT ROLE FINFLOW_DASHBOARD_ROLE
+    TO USER FINFLOW_INGESTION_USER;
 
 -- ============================================================
 -- VALIDATION

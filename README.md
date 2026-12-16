@@ -667,6 +667,7 @@ Potential improvements include:
 - Infrastructure as code.
 - Automated deployment to dedicated environments.
 - Performance testing with larger datasets.
+- Source table reconstruction requires coordinated reinitialization of technical identifiers, pipeline watermarks and downstream incremental models.
 
 The current GitHub Actions workflow implements
 continuous integration rather than automated deployment.

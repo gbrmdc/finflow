@@ -216,6 +216,7 @@ Snowflake infrastructure scripts:
 | infra/snowflake_incremental_setup.sql | Incremental loading infrastructure and metadata |
 | infra/snowflake_dbt_setup.sql | dbt transformation infrastructure |
 | infra/snowflake_dashboard_role.sql | Dashboard read-only role and permissions |
+| infra/snowflake_setup.sql | Initial warehouse, database, schemas, ingestion role and service user |
 
 Before executing these scripts, provision the
 required Snowflake warehouse, database, service
@@ -229,6 +230,48 @@ appropriately authorized Snowflake role.
 
 The Python ingestion scripts also initialize their
 required RAW infrastructure when executed.
+
+
+### Infrastructure Execution Order
+
+For a new Snowflake environment:
+
+1. Execute `infra/snowflake_setup.sql` using an
+   authorized administrative role.
+
+2. Register the ingestion service user's RSA
+   public key.
+
+3. Execute `infra/snowflake_dbt_setup.sql`.
+
+4. Register the dbt service user's RSA public key.
+
+5. Initialize PostgreSQL and execute the Python
+   full-load ingestion module.
+
+6. Initialize and execute the incremental
+   transaction pipeline.
+
+7. Execute the exchange rate ingestion module.
+
+8. Execute `infra/snowflake_dashboard_role.sql`.
+
+9. Build and validate the dbt project.
+
+The Python ingestion modules initialize their own
+RAW tables and incremental infrastructure.
+
+These objects should be created by the ingestion
+role so that the ingestion pipelines retain the
+required ownership and modification privileges.
+
+Administrative scripts must be executed by an
+appropriately authorized Snowflake administrator.
+
+This setup assumes a new, dedicated FinFlow
+environment. Existing installations may require
+additional ownership and permission adjustments.
+
 
 ## 5. Start PostgreSQL
 
@@ -293,6 +336,7 @@ intentionally duplicated business identifiers.
 
 The generation process uses a fixed random seed.
 
+
 ## 7. Load the PostgreSQL Source Database
 
 Execute the source loading module:
@@ -301,11 +345,43 @@ Execute the source loading module:
 .venv/bin/python -m ingestion.load_source
 ```
 
-The module loads the generated datasets into
+The module loads the generated CSV datasets into
 PostgreSQL.
 
-Initialize the incremental source infrastructure
-using the provided SQL script:
+This is an initialization operation. Existing source
+tables are replaced, so it must not be executed
+routinely against an active incremental environment.
+
+## 8. Validate Connections
+
+```bash
+.venv/bin/python -m ingestion.check_connections
+```
+
+Resolve connection or permission errors before
+continuing.
+
+## 9. Initialize the Snowflake RAW Layer
+
+Run the initial full-load ingestion module:
+
+```bash
+.venv/bin/python -m ingestion.load_snowflake
+```
+
+The ingestion role creates the required RAW tables,
+loads the source datasets into temporary tables and
+publishes the records into Snowflake.
+
+Execute this step before adding incremental
+metadata columns to the PostgreSQL source table.
+
+The full-load operation is intended for initial
+setup or controlled environment reconstruction.
+
+## 10. Initialize Incremental Transaction Processing
+
+Initialize the PostgreSQL incremental infrastructure:
 
 ```bash
 docker exec -i finflow-postgres \
@@ -316,48 +392,16 @@ docker exec -i finflow-postgres \
 ```
 
 Adjust the PostgreSQL user and database name if
-different values were configured in the environment.
+different values were configured.
 
-The incremental source infrastructure provides
-technical identifiers and update timestamps used
-by the incremental transaction pipeline.
+The script creates:
 
-This initialization should be performed before
-the first incremental ingestion.
+- A technical source row identifier.
+- An update timestamp.
+- Indexes supporting incremental extraction.
+- A trigger that maintains modification timestamps.
 
-## 8. Validate Connections
-
-```bash
-.venv/bin/python -m ingestion.check_connections
-```
-
-This verifies connectivity to the configured
-PostgreSQL and Snowflake environments.
-
-Resolve connection or permission errors before
-continuing.
-
-## 9. Initialize the Snowflake RAW Layer
-
-Run the full-load ingestion module:
-
-```bash
-.venv/bin/python -m ingestion.load_snowflake
-```
-
-This process extracts the source datasets,
-uploads them into temporary Snowflake tables
-and publishes them into the RAW layer.
-
-The full-load operation replaces existing target
-records and is intended for initialization or
-controlled dataset reconstruction.
-
-Do not run it routinely against an initialized
-incremental environment without coordinating
-pipeline state and downstream incremental models.
-
-## 10. Run Incremental Transaction Ingestion
+Run the incremental transaction pipeline:
 
 ```bash
 .venv/bin/python -m \
@@ -365,14 +409,15 @@ pipeline state and downstream incremental models.
 ```
 
 The first execution initializes the incremental
-transaction dataset.
+Snowflake infrastructure and transaction dataset.
 
 Subsequent executions retrieve the previous
 watermark, extract new or updated records and
 apply a conditional Snowflake MERGE.
 
-Pipeline state and execution history are stored
-in the RAW schema.
+Do not rerun the source initialization or full-load
+modules without coordinating source identifiers,
+pipeline state and downstream incremental models.
 
 See [Incremental loading](incremental_loading.md)
 for additional details.
