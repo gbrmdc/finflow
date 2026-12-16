@@ -11,6 +11,7 @@
 ![pytest](https://img.shields.io/badge/pytest-176_tests-0A9EDC?logo=pytest&logoColor=white)
 ![Coverage](https://img.shields.io/badge/Local_Coverage-92.99%25-brightgreen)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## Overview
 
