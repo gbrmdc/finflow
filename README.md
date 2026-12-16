@@ -10,7 +10,7 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-176_tests-0A9EDC?logo=pytest&logoColor=white)
 ![Coverage](https://img.shields.io/badge/Local_Coverage-92.99%25-brightgreen)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white)
+[![FinFlow CI](https://github.com/gbrmdc/finflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gbrmdc/finflow/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## Overview
@@ -518,9 +518,8 @@ The minimum required coverage is 85%.
 
 The local CI checks have been successfully validated.
 
-External integration tests and warehouse-executed
-dbt tests are not included in the credential-free
-CI workflow.
+The CI workflow has been successfully validated
+on GitHub-hosted Ubuntu runners using Python 3.14.
 
 ## Security
 
