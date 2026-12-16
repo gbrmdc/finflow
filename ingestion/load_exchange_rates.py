@@ -1,20 +1,16 @@
 
 import logging
-
 from datetime import timedelta
 from decimal import Decimal
 
 import pandas as pd
 import requests
-
 from requests.adapters import HTTPAdapter
+from snowflake.connector.pandas_tools import write_pandas
 from urllib3.util.retry import Retry
 
-from snowflake.connector.pandas_tools import write_pandas
-
-from utils.connections import get_snowflake_connection
 from ingestion.load_snowflake import create_raw_tables
-
+from utils.connections import get_snowflake_connection
 
 API_URL = "https://api.frankfurter.dev/v2/rates"
 

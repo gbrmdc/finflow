@@ -1,30 +1,24 @@
 
 import os
-
 from datetime import date
 
 import pandas as pd
 import pytest
-
 from sqlalchemy import text
 
-from utils.connections import (
-    get_postgres_engine,
-    get_snowflake_connection,
-)
-
-from ingestion.load_transactions_incremental import (
-    get_source_cutoff,
-)
-
+from dashboard.data import run_query
+from dashboard.queries import DATE_RANGE
 from ingestion.load_exchange_rates import (
     extract_exchange_rates,
     validate_exchange_rates,
 )
-
-from dashboard.data import run_query
-from dashboard.queries import DATE_RANGE
-
+from ingestion.load_transactions_incremental import (
+    get_source_cutoff,
+)
+from utils.connections import (
+    get_postgres_engine,
+    get_snowflake_connection,
+)
 
 # ============================================================
 # TEST CONFIGURATION

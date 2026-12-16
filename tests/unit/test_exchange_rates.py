@@ -9,7 +9,6 @@ import requests
 
 from ingestion import load_exchange_rates as fx
 
-
 pytestmark = pytest.mark.unit
 
 

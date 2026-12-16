@@ -1,14 +1,11 @@
 
 import logging
-
 from uuid import uuid4
 
 import numpy as np
-
 from sqlalchemy import text
 
 from utils.connections import get_postgres_engine
-
 
 N_NEW_TRANSACTIONS = 100
 

@@ -6,7 +6,6 @@ import pytest
 
 from ingestion import load_snowflake as loader
 
-
 pytestmark = pytest.mark.unit
 
 

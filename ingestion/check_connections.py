@@ -1,10 +1,7 @@
 
 from sqlalchemy import text
 
-from utils.connections import (
-    get_postgres_engine,
-    get_snowflake_connection
-)
+from utils.connections import get_postgres_engine, get_snowflake_connection
 
 
 def main():

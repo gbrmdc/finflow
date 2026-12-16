@@ -3,12 +3,10 @@ import os
 from pathlib import Path
 
 import snowflake.connector
-
+from cryptography.hazmat.primitives import serialization
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-from cryptography.hazmat.primitives import serialization
-
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 

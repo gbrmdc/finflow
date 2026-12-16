@@ -3,15 +3,10 @@ import logging
 from pathlib import Path
 
 import pandas as pd
-
-from sqlalchemy import text
 from snowflake.connector.pandas_tools import write_pandas
+from sqlalchemy import text
 
-from utils.connections import (
-    get_postgres_engine,
-    get_snowflake_connection
-)
-
+from utils.connections import get_postgres_engine, get_snowflake_connection
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 

@@ -1,17 +1,11 @@
 import os
 import shlex
-
 from datetime import timedelta
 from pathlib import Path
 
 import pendulum
-
+from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import DAG
-
-from airflow.providers.standard.operators.bash import (
-    BashOperator
-)
-
 
 ROOT_DIR = Path(
 

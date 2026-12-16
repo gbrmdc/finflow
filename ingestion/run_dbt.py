@@ -3,10 +3,9 @@ import logging
 import os
 import subprocess
 import sys
-
 from pathlib import Path
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 

@@ -1,12 +1,9 @@
 
 import numpy as np
-import pandas as pd
 import pytest
-
 from pandas.testing import assert_frame_equal
 
 from data_generator import generate_data as generator
-
 
 pytestmark = pytest.mark.unit
 

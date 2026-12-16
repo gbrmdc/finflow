@@ -3,11 +3,10 @@ import os
 from pathlib import Path
 
 import pandas as pd
-
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
-from sqlalchemy.types import Numeric, DateTime, Date
+from sqlalchemy.types import Date, DateTime, Numeric
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT_DIR / "data"

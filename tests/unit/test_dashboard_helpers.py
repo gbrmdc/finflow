@@ -3,15 +3,14 @@ import pandas as pd
 import pytest
 
 from dashboard.helpers import (
+    calculate_rate,
+    classify_freshness,
+    convert_numeric,
+    format_date,
+    format_duration,
     format_eur,
     format_number,
-    format_duration,
-    format_date,
-    calculate_rate,
-    convert_numeric,
-    classify_freshness,
 )
-
 
 pytestmark = pytest.mark.unit
 

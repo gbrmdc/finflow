@@ -6,7 +6,6 @@ import pytest
 
 from dashboard.data import run_query
 
-
 pytestmark = pytest.mark.unit
 
 

@@ -8,7 +8,6 @@ import pytest
 
 from ingestion import load_transactions_incremental as loader
 
-
 pytestmark = pytest.mark.unit
 
 
