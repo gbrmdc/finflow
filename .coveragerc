@@ -1,0 +1,32 @@
+[run]
+
+branch = True
+
+source =
+    dashboard.helpers
+    dashboard.data
+    data_generator.generate_data
+    ingestion.load_exchange_rates
+    ingestion.load_snowflake
+    ingestion.load_transactions_incremental
+
+
+[report]
+
+fail_under = 85
+
+precision = 2
+
+show_missing = True
+
+skip_empty = True
+
+
+[html]
+
+directory = htmlcov
+
+
+[xml]
+
+output = coverage.xml

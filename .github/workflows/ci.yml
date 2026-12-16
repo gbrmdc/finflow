@@ -1,0 +1,199 @@
+
+name: FinFlow CI
+
+on:
+
+  push:
+
+  pull_request:
+
+  workflow_dispatch:
+
+
+permissions:
+
+  contents: read
+
+
+concurrency:
+
+  group: finflow-ci-${{ github.ref }}
+
+  cancel-in-progress: true
+
+
+jobs:
+
+  quality-checks:
+
+    name: Python and dbt quality checks
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+
+      FINFLOW_RUN_INTEGRATION: "0"
+
+      PYTHONUNBUFFERED: "1"
+
+      PYTHONHASHSEED: "0"
+
+      TZ: UTC
+
+
+    steps:
+
+      # ======================================================
+      # CHECKOUT
+      # ======================================================
+
+      - name: Checkout repository
+
+        uses: actions/checkout@v6
+
+        with:
+
+          persist-credentials: false
+
+
+      # ======================================================
+      # PYTHON ENVIRONMENT
+      # ======================================================
+
+      - name: Set up Python
+
+        uses: actions/setup-python@v6
+
+        with:
+
+          python-version: "3.14"
+
+          cache: pip
+
+          cache-dependency-path: |
+
+            requirements.txt
+
+            requirements-dev.txt
+
+
+      # ======================================================
+      # DEPENDENCIES
+      # ======================================================
+
+      - name: Install dependencies
+
+        run: |
+
+          python -m pip install --upgrade pip
+
+          python -m pip install -r requirements-dev.txt
+
+
+      - name: Validate dependencies
+
+        run: python -m pip check
+
+
+      # ======================================================
+      # STATIC CODE ANALYSIS
+      # ======================================================
+
+      - name: Run Ruff
+
+        run: python -m ruff check .
+
+
+      # ======================================================
+      # AUTOMATED TESTS
+      # ======================================================
+
+      - name: Run unit tests and coverage
+
+        run: |
+
+          mkdir -p reports
+
+          python -m pytest -m unit \
+            --cov \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --cov-report=xml \
+            --junitxml=reports/pytest.xml
+
+
+      # ======================================================
+      # DBT VALIDATION
+      # ======================================================
+
+      - name: Install dbt packages if required
+
+        run: |
+
+          if [ -f dbt_project/packages.yml ] || \
+             [ -f dbt_project/dependencies.yml ]; then
+
+            dbt deps \
+              --project-dir dbt_project \
+              --profiles-dir ci/dbt \
+              --target ci
+
+          fi
+
+
+      - name: Validate dbt project
+
+        run: |
+
+          dbt parse \
+            --project-dir dbt_project \
+            --profiles-dir ci/dbt \
+            --target ci \
+            --no-partial-parse \
+            --target-path target_ci
+
+
+      # ======================================================
+      # TEST ARTIFACTS
+      # ======================================================
+
+      - name: Upload test reports
+
+        if: always()
+
+        uses: actions/upload-artifact@v4
+
+        with:
+
+          name: finflow-test-reports
+
+          path: |
+
+            reports/pytest.xml
+
+            coverage.xml
+
+            htmlcov/
+
+          retention-days: 14
+
+          if-no-files-found: warn
+
+
+      - name: Upload dbt manifest
+
+        if: success()
+
+        uses: actions/upload-artifact@v4
+
+        with:
+
+          name: finflow-dbt-manifest
+
+          path: dbt_project/target_ci/manifest.json
+
+          retention-days: 14
+
+          if-no-files-found: error

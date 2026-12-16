@@ -1,0 +1,25 @@
+target-version = "py314"
+
+line-length = 88
+
+extend-exclude = [
+    ".venv",
+    ".venv-airflow",
+    ".airflow",
+    "airflow_home",
+    "htmlcov",
+    "dbt_project/target",
+    "dbt_project/dbt_packages",
+    "logs",
+    "data"
+]
+
+[lint]
+
+select = [
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "I"
+]

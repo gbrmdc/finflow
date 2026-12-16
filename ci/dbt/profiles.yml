@@ -1,0 +1,14 @@
+finflow:
+  target: ci
+
+  outputs:
+    ci:
+      type: snowflake
+      account: ci_placeholder
+      user: ci_placeholder
+      password: ci_placeholder
+      role: FINFLOW_TRANSFORM_ROLE
+      database: FINFLOW
+      warehouse: CI_PLACEHOLDER
+      schema: CI
+      threads: 1

@@ -61,9 +61,22 @@ logs/
 .venv-airflow/
 .airflow/
 
+# dbt generated artifacts
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/target_ci/
+
 # Python testing and coverage
 .pytest_cache/
 .coverage
 .coverage.*
 htmlcov/
 coverage.xml
+reports/
+
+# Static analysis
+.ruff_cache/
+
+# Allow credential-free dbt profile for CI
+!/ci/dbt/profiles.yml
