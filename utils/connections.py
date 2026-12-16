@@ -63,5 +63,6 @@ def get_snowflake_connection():
         schema=os.environ["SNOWFLAKE_SCHEMA"],
         authenticator="SNOWFLAKE_JWT",
         private_key=private_key_der,
-        timezone="UTC"
+        timezone="UTC",
+        enable_server_session_keep_alive_auto_detection=True
     )

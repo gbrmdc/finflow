@@ -14,6 +14,7 @@ __pycache__/
 !.env.example
 *.pem
 *.p8
+*.key
 
 # Generated datasets
 data/
@@ -59,3 +60,10 @@ logs/
 # Apache Airflow
 .venv-airflow/
 .airflow/
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
